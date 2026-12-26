@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — 45 Anos da Renata</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #f43f5e; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .top { max-width: 980px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-sec { background: #334155; color: #fff; }
+    .list { max-width: 980px; margin: 0 auto; display: grid; gap: 12px; }
+    .item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 100px 120px 1fr; gap: 10px; align-items: start; }
+    .item.video-slot { border-color: #f43f5e88; background: #261b2e; }
+    @media (max-width: 700px) { .item { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, textarea { width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.9rem; }
+    textarea { min-height: 54px; resize: vertical; }
+    .tag { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: #334155; color: #fde68a; margin-bottom: 6px; font-weight: 700; }
+    .tag-video { background: #f43f5e33; color: #fda4af; }
+    .full { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>⚙️ Painel de Controle — 45 Anos da Renata</h1>
+      <p class="sub">Edite as frases, horários ou vídeos abaixo. Quando terminar, clique em <strong>Baixar dados.js</strong>.</p>
+    </div>
+    <div class="actions">
+      <button class="btn-sec" onclick="distribuirHorarios()">⏱️ Redistribuir (08:00 a cada 20 min)</button>
+      <button class="btn-sec" onclick="resetarPadrao()">🔄 Restaurar frases padrão</button>
+      <button class="btn-primary" onclick="exportarDados()">💾 Baixar dados.js</button>
+    </div>
+  </div>
+
+  <div class="list" id="lista"></div>
+
+  <script>
+    const DADOS_PADRAO = [
+      { numero: 1, ano: 1981, horario: "08:00", tipo: "video", titulo: "Pais (Início da história)", texto: "Tudo começou aqui: o dia em que você chegou ao mundo e transformou a nossa vida para sempre. 🎥", videoUrl: "./videos/msg-01.mp4" },
+      { numero: 2, ano: 1982, horario: "08:20", tipo: "video", titulo: "Pais (1 aninho)", texto: "Seu primeiro aninho! Obrigado por ser nossa filha tão querida desde o primeiro dia. 🎥", videoUrl: "./videos/msg-02.mp4" },
+      { numero: 3, ano: 1983, horario: "08:40", tipo: "video", titulo: "Avó", texto: "Um abraço gigante da sua avó, cheia de orgulho da mulher maravilhosa que você se tornou. 🎥", videoUrl: "./videos/msg-03.mp4" },
+      { numero: 4, ano: 1984, horario: "09:00", tipo: "video", titulo: "Tia 1", texto: "Lembrando da sua infância com muito carinho e desejando um novo ciclo abençoado! 🎥", videoUrl: "./videos/msg-04.mp4" },
+      { numero: 5, ano: 1985, horario: "09:20", tipo: "video", titulo: "Tia 2", texto: "Que nunca falte saúde, alegria e motivos para sorrir nesses 45 anos! 🎥", videoUrl: "./videos/msg-05.mp4" },
+      { numero: 6, ano: 1986, horario: "09:40", tipo: "video", titulo: "Irmão", texto: "Crescer ao seu lado foi um presente. Feliz aniversário, minha irmã! 🎥", videoUrl: "./videos/msg-06.mp4" },
+      { numero: 7, ano: 1987, horario: "10:00", tipo: "texto", titulo: "Ano 1987", texto: "Mais um ano de descobertas, risadas e aquele brilho que só você tem. ✨", videoUrl: "" },
+      { numero: 8, ano: 1988, horario: "10:20", tipo: "texto", titulo: "Ano 1988", texto: "Cada fase da sua infância ajudou a moldar a mulher forte e doce que eu amo hoje.", videoUrl: "" },
+      { numero: 9, ano: 1989, horario: "10:40", tipo: "texto", titulo: "Ano 1989", texto: "Que você nunca perca a leveza e o sorriso sincero de menina.", videoUrl: "" },
+      { numero: 10, ano: 1990, horario: "11:00", tipo: "texto", titulo: "Ano 1990", texto: "Entrando nos anos 90 e já deixando sua marca por onde passava! 💛", videoUrl: "" },
+      { numero: 11, ano: 1991, horario: "11:20", tipo: "texto", titulo: "10 Anos (1991)", texto: "10 anos de história: uma década inteira de luz na vida de quem te rodeia.", videoUrl: "" },
+      { numero: 12, ano: 1992, horario: "11:40", tipo: "texto", titulo: "Ano 1992", texto: "Admiro cada passo que você deu para chegar até aqui.", videoUrl: "" },
+      { numero: 13, ano: 1993, horario: "12:00", tipo: "texto", titulo: "Ano 1993", texto: "Metade do dia, e você merece receber amor em dobro hoje! ❤️", videoUrl: "" },
+      { numero: 14, ano: 1994, horario: "12:20", tipo: "texto", titulo: "Ano 1994", texto: "Os sonhos que você plantava lá atrás estavam só começando a florescer.", videoUrl: "" },
+      { numero: 15, ano: 1995, horario: "12:40", tipo: "texto", titulo: "Ano 1995", texto: "Sua determinação sempre foi uma das coisas que mais me encanta em você.", videoUrl: "" },
+      { numero: 16, ano: 1996, horario: "13:00", tipo: "texto", titulo: "15 Anos (1996)", texto: "15 anos! O começo de uma juventude cheia de planos e coragem.", videoUrl: "" },
+      { numero: 17, ano: 1997, horario: "13:20", tipo: "texto", titulo: "Ano 1997", texto: "Você sempre soube equilibrar doçura com uma força admirável.", videoUrl: "" },
+      { numero: 18, ano: 1998, horario: "13:40", tipo: "texto", titulo: "Ano 1998", texto: "Tempo de grandes aprendizados e amizades que ficaram para a vida.", videoUrl: "" },
+      { numero: 19, ano: 1999, horario: "14:00", tipo: "texto", titulo: "Ano 1999", texto: "Preparando a mala e o coração para um dos capítulos mais marcantes da sua história...", videoUrl: "" },
+      { numero: 20, ano: 2000, horario: "14:20", tipo: "video", titulo: "Campina Grande (25 anos atrás)", texto: "Há 25 anos você foi estudar em Campina Grande — e a cidade resolveu te mandar um recado especial! 🎥", videoUrl: "./videos/msg-20.mp4" },
+      { numero: 21, ano: 2001, horario: "14:40", tipo: "texto", titulo: "Ano 2001", texto: "Noite de estudos, saudade de casa e muita garra: você venceu cada desafio.", videoUrl: "" },
+      { numero: 22, ano: 2002, horario: "15:00", tipo: "texto", titulo: "Ano 2002", texto: "Orgulho define ver tudo o que você construiu com tanto esforço.", videoUrl: "" },
+      { numero: 23, ano: 2003, horario: "15:20", tipo: "texto", titulo: "Ano 2003", texto: "Entre o frio da Borborema e o calor da sua força, você sempre brilhou.", videoUrl: "" },
+      { numero: 24, ano: 2004, horario: "15:40", tipo: "texto", titulo: "Ano 2004", texto: "Cada capítulo vivido até aqui valeu a pena porque te trouxe onde está.", videoUrl: "" },
+      { numero: 25, ano: 2005, horario: "16:00", tipo: "texto", titulo: "Ano 2005", texto: "Os sonhos grandes estavam virando realidade!", videoUrl: "" },
+      { numero: 26, ano: 2006, horario: "16:20", tipo: "texto", titulo: "25 Anos (2006)", texto: "25 anos de vida e um coração gigante pronto para construir a nossa família.", videoUrl: "" },
+      { numero: 27, ano: 2007, horario: "16:40", tipo: "video", titulo: "Filha de 18 anos", texto: "O ano em que o maior presente chegou: uma homenagem especial dos seus 18 anos de maternidade! 🎥", videoUrl: "./videos/msg-27.mp4" },
+      { numero: 28, ano: 2008, horario: "17:00", tipo: "texto", titulo: "Ano 2008", texto: "Ver você como mãe é uma das coisas mais bonitas que já testemunhei.", videoUrl: "" },
+      { numero: 29, ano: 2009, horario: "17:20", tipo: "texto", titulo: "Ano 2009", texto: "Obrigado por ser o alicerce, o carinho e o porto seguro da nossa casa.", videoUrl: "" },
+      { numero: 30, ano: 2010, horario: "17:40", tipo: "video", titulo: "Filha de 15 anos", texto: "Mais um amor chegando para multiplicar a alegria da nossa família! 🎥", videoUrl: "./videos/msg-30.mp4" },
+      { numero: 31, ano: 2011, horario: "18:00", tipo: "texto", titulo: "30 Anos (2011)", texto: "30 anos de vida, com a casa mais cheia, mais barulhenta e muito mais feliz.", videoUrl: "" },
+      { numero: 32, ano: 2012, horario: "18:20", tipo: "texto", titulo: "Ano 2012", texto: "Você transforma dias comuns em memórias inesquecíveis para todos nós.", videoUrl: "" },
+      { numero: 33, ano: 2013, horario: "18:40", tipo: "texto", titulo: "Ano 2013", texto: "Sou grato todos os dias por dividir essa caminhada ao seu lado.", videoUrl: "" },
+      { numero: 34, ano: 2014, horario: "19:00", tipo: "texto", titulo: "Ano 2014", texto: "Sua paciência, inteligência e cuidado fazem toda a diferença.", videoUrl: "" },
+      { numero: 35, ano: 2015, horario: "19:20", tipo: "texto", titulo: "Ano 2015", texto: "O tempo passa rápido, mas o meu amor e admiração por você só crescem.", videoUrl: "" },
+      { numero: 36, ano: 2016, horario: "19:40", tipo: "video", titulo: "Filho(a) de 9 anos", texto: "Mais um capítulo lindo da nossa família mandando um beijo gigante! 🎥", videoUrl: "./videos/msg-36.mp4" },
+      { numero: 37, ano: 2017, horario: "20:00", tipo: "texto", titulo: "Ano 2017", texto: "Coração de mãe sempre cabe mais um — e o seu transborda amor.", videoUrl: "" },
+      { numero: 38, ano: 2018, horario: "20:20", tipo: "texto", titulo: "Ano 2018", texto: "Obrigado pela parceria na vida e no trabalho, lado a lado em tudo.", videoUrl: "" },
+      { numero: 39, ano: 2019, horario: "20:40", tipo: "texto", titulo: "Ano 2019", texto: "Que nunca te falte paz, saúde e motivos para se orgulhar de quem você é.", videoUrl: "" },
+      { numero: 40, ano: 2020, horario: "21:00", tipo: "texto", titulo: "Ano 2020", texto: "Mesmo nos anos mais difíceis, você foi luz e tranquilidade para nossa família.", videoUrl: "" },
+      { numero: 41, ano: 2021, horario: "21:20", tipo: "texto", titulo: "40 Anos (2021)", texto: "40 anos de história, sabedoria e beleza em cada detalhe.", videoUrl: "" },
+      { numero: 42, ano: 2022, horario: "21:40", tipo: "texto", titulo: "Ano 2022", texto: "Que sorte a minha continuar escolhendo você todos os dias.", videoUrl: "" },
+      { numero: 43, ano: 2023, horario: "22:00", tipo: "video", titulo: "Caçula de 2 anos", texto: "A menorzinha da casa também veio desejar feliz aniversário para a mamãe! 🎥", videoUrl: "./videos/msg-43.mp4" },
+      { numero: 44, ano: 2024, horario: "22:20", tipo: "texto", titulo: "Ano 2024", texto: "Seis corações batendo no mesmo compasso: nossa família é o seu maior legado.", videoUrl: "" },
+      { numero: 45, ano: 2026, horario: "22:40", tipo: "video", titulo: "Homenagem Final (Você)", texto: "Feliz 45 anos, meu amor! Obrigado por cada ano dessa história linda. Que venham muitos outros juntos! 🎥", videoUrl: "./videos/msg-45.mp4" }
+    ];
+
+    const STORAGE_KEY = "renata_admin_45_pronto";
+    let mensagens = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || JSON.parse(JSON.stringify(DADOS_PADRAO));
+
+    function salvarLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(mensagens));
+    }
+
+    function gerarHora(idx) {
+      const totalMin = 8 * 60 + idx * 20;
+      const h = String(Math.floor(totalMin / 60) % 24).padStart(2, "0");
+      const m = String(totalMin % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function render() {
+      const el = document.getElementById("lista");
+      el.innerHTML = "";
+      mensagens.forEach((m, idx) => {
+        const div = document.createElement("div");
+        div.className = "item" + (m.tipo === "video" ? " video-slot" : "");
+        div.innerHTML = `
+          <div>
+            <span class="tag ${m.tipo === "video" ? "tag-video" : ""}">#${m.numero} • ${m.ano}</span>
+            <label>Horário</label>
+            <input type="time" value="${m.horario}" onchange="atualizar(${idx}, 'horario', this.value)" />
+          </div>
+          <div>
+            <label>Tipo</label>
+            <select onchange="atualizar(${idx}, 'tipo', this.value); render();">
+              <option value="texto" ${m.tipo === "texto" ? "selected" : ""}>Texto</option>
+              <option value="video" ${m.tipo === "video" ? "selected" : ""}>Vídeo</option>
+            </select>
+          </div>
+          <div>
+            <label>Título / Quem manda</label>
+            <input type="text" value="${m.titulo.replace(/"/g, '&quot;')}" onchange="atualizar(${idx}, 'titulo', this.value)" />
+          </div>
+          <div class="full">
+            <label>Mensagem de texto</label>
+            <textarea onchange="atualizar(${idx}, 'texto', this.value)">${m.texto}</textarea>
+          </div>
+          ${m.tipo === "video" ? `
+          <div class="full">
+            <label>Caminho ou URL do vídeo (.mp4)</label>
+            <input type="text" placeholder="./videos/nome.mp4 ou https://..." value="${m.videoUrl}" onchange="atualizar(${idx}, 'videoUrl', this.value)" />
+          </div>` : ""}
+        `;
+        el.appendChild(div);
+      });
+    }
+
+    function atualizar(idx, campo, valor) {
+      mensagens[idx][campo] = valor;
+      salvarLocal();
+    }
+
+    function distribuirHorarios() {
+      mensagens.forEach((m, i) => { m.horario = gerarHora(i); });
+      salvarLocal();
+      render();
+    }
+
+    function resetarPadrao() {
+      if (confirm("Tem certeza que deseja restaurar todas as 45 frases padrão?")) {
+        mensagens = JSON.parse(JSON.stringify(DADOS_PADRAO));
+        salvarLocal();
+        render();
+      }
+    }
+
+    function exportarDados() {
+      const json = JSON.stringify(mensagens);
+      const b64 = btoa(unescape(encodeURIComponent(json)));
+      const conteudo = `window.SURPRESA_DATA = "${b64}";\n`;
+      const blob = new Blob([conteudo], { type: "application/javascript" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dados.js";
+      a.click();
+    }
+
+    render();
+  </script>
+</body>
+</html>
