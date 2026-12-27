@@ -16,7 +16,7 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-sec { background: #334155; color: #fff; }
     .list { max-width: 980px; margin: 0 auto; display: grid; gap: 12px; }
-    .item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 105px 120px 1fr; gap: 10px; align-items: start; }
+    .item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 105px 135px 1fr; gap: 10px; align-items: start; }
     .item.video-slot { border-color: #f43f5e88; background: #261b2e; }
     @media (max-width: 700px) { .item { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -31,11 +31,11 @@
   <div class="top">
     <div>
       <h1>⚙️ Painel de Controle — 45 Anos da Renata</h1>
-      <p class="sub">Horários distribuídos de <strong>09:00 até 21:00</strong> (~16 min entre cada surpresa). Todos os 45 horários já têm campo de vídeo pronto. Ao final, clique em <strong>Baixar dados.js</strong>.</p>
+      <p class="sub">Cronograma de <strong>09:00 até 21:00</strong> já preenchido com toda a família e os amigos <strong>Domício e Narjara (#38)</strong>. Ao final, clique em <strong>Baixar dados.js</strong>.</p>
     </div>
     <div class="actions">
       <button class="btn-sec" onclick="distribuirHorarios()">⏱️ Redistribuir (09:00 até 21:00)</button>
-      <button class="btn-sec" onclick="resetarPadrao()">🔄 Restaurar frases padrão</button>
+      <button class="btn-sec" onclick="resetarPadrao()">🔄 Restaurar lista padrão</button>
       <button class="btn-primary" onclick="exportarDados()">💾 Baixar dados.js</button>
     </div>
   </div>
@@ -53,44 +53,44 @@
     }
 
     const DADOS_PADRAO = [
-      { numero: 1, ano: 1981, horario: "09:00", tipo: "video", titulo: "Pais (Início da história)", texto: "Tudo começou aqui: o dia em que você chegou ao mundo e transformou a nossa vida para sempre. 🎥", videoUrl: "./videos/msg-01.mp4" },
-      { numero: 2, ano: 1982, horario: "09:16", tipo: "video", titulo: "Pais (1 aninho)", texto: "Seu primeiro aninho! Obrigado por ser nossa filha tão querida desde o primeiro dia. 🎥", videoUrl: "./videos/msg-02.mp4" },
-      { numero: 3, ano: 1983, horario: "09:33", tipo: "video", titulo: "Avó", texto: "Um abraço gigante da sua avó, cheia de orgulho da mulher maravilhosa que você se tornou. 🎥", videoUrl: "./videos/msg-03.mp4" },
-      { numero: 4, ano: 1984, horario: "09:49", tipo: "video", titulo: "Tia 1", texto: "Lembrando da sua infância com muito carinho e desejando um novo ciclo abençoado! 🎥", videoUrl: "./videos/msg-04.mp4" },
-      { numero: 5, ano: 1985, horario: "10:05", tipo: "video", titulo: "Tia 2", texto: "Que nunca falte saúde, alegria e motivos para sorrir nesses 45 anos! 🎥", videoUrl: "./videos/msg-05.mp4" },
-      { numero: 6, ano: 1986, horario: "10:22", tipo: "video", titulo: "Irmão", texto: "Crescer ao seu lado foi um presente. Feliz aniversário, minha irmã! 🎥", videoUrl: "./videos/msg-06.mp4" },
+      { numero: 1, ano: 1981, horario: "09:00", tipo: "video", titulo: "Mamãe Jacinta", texto: "Tudo começou aqui: uma homenagem cheia de amor da mamãe Jacinta para comemorar os seus 45 anos! 🎥", videoUrl: "./videos/msg-01.mp4" },
+      { numero: 2, ano: 1982, horario: "09:16", tipo: "video", titulo: "Papai Laci", texto: "Um recado especial do papai Laci, cheio de orgulho da filha maravilhosa que você é desde o primeiro dia. 🎥", videoUrl: "./videos/msg-02.mp4" },
+      { numero: 3, ano: 1983, horario: "09:33", tipo: "video", titulo: "Vovó Glorinha", texto: "Um abraço gigante da vovó Glorinha com todo carinho e bênçãos para a sua vida! 🎥", videoUrl: "./videos/msg-03.mp4" },
+      { numero: 4, ano: 1984, horario: "09:49", tipo: "video", titulo: "Tia Vana", texto: "Lembrando da sua infância com muito carinho: feliz aniversário, Renata! 🎥", videoUrl: "./videos/msg-04.mp4" },
+      { numero: 5, ano: 1985, horario: "10:05", tipo: "video", titulo: "Tia Lúcia", texto: "Que nunca falte saúde, alegria e motivos para sorrir nesses 45 anos! 🎥", videoUrl: "./videos/msg-05.mp4" },
+      { numero: 6, ano: 1986, horario: "10:22", tipo: "video", titulo: "Tio Zé", texto: "Um recado especial do Tio Zé desejando um novo ciclo abençoado! 🎥", videoUrl: "./videos/msg-06.mp4" },
       { numero: 7, ano: 1987, horario: "10:38", tipo: "texto", titulo: "Ano 1987", texto: "Mais um ano de descobertas, risadas e aquele brilho que só você tem. ✨", videoUrl: "./videos/msg-07.mp4" },
-      { numero: 8, ano: 1988, horario: "10:55", tipo: "texto", titulo: "Ano 1988", texto: "Cada fase da sua infância ajudou a moldar a mulher forte e doce que eu amo hoje.", videoUrl: "./videos/msg-08.mp4" },
+      { numero: 8, ano: 1988, horario: "10:55", tipo: "video", titulo: "Irmão Leonardo", texto: "Crescer ao seu lado foi um presente. Uma homenagem especial do seu irmão Leonardo! 🎥", videoUrl: "./videos/msg-08.mp4" },
       { numero: 9, ano: 1989, horario: "11:11", tipo: "texto", titulo: "Ano 1989", texto: "Que você nunca perca a leveza e o sorriso sincero de menina.", videoUrl: "./videos/msg-09.mp4" },
-      { numero: 10, ano: 1990, horario: "11:27", tipo: "texto", titulo: "Ano 1990", texto: "Entrando nos anos 90 e já deixando sua marca por onde passava! 💛", videoUrl: "./videos/msg-10.mp4" },
+      { numero: 10, ano: 1990, horario: "11:27", tipo: "video", titulo: "Cunhada Mirele", texto: "Um carinho especial da sua cunhada Mirele para celebrar esse dia lindo! 🎥", videoUrl: "./videos/msg-10.mp4" },
       { numero: 11, ano: 1991, horario: "11:44", tipo: "texto", titulo: "10 Anos (1991)", texto: "10 anos de história: uma década inteira de luz na vida de quem te rodeia.", videoUrl: "./videos/msg-11.mp4" },
-      { numero: 12, ano: 1992, horario: "12:00", tipo: "texto", titulo: "Ano 1992", texto: "Admiro cada passo que você deu para chegar até aqui.", videoUrl: "./videos/msg-12.mp4" },
+      { numero: 12, ano: 1992, horario: "12:00", tipo: "video", titulo: "Prima e Comadre Kátia", texto: "Uma homenagem da prima e comadre Kátia desejando tudo de mais lindo! 🎥", videoUrl: "./videos/msg-12.mp4" },
       { numero: 13, ano: 1993, horario: "12:16", tipo: "texto", titulo: "Ano 1993", texto: "Metade do dia chegando, e você merece receber amor em dobro hoje! ❤️", videoUrl: "./videos/msg-13.mp4" },
-      { numero: 14, ano: 1994, horario: "12:33", tipo: "texto", titulo: "Ano 1994", texto: "Os sonhos que você plantava lá atrás estavam só começando a florescer.", videoUrl: "./videos/msg-14.mp4" },
-      { numero: 15, ano: 1995, horario: "12:49", tipo: "texto", titulo: "Ano 1995", texto: "Sua determinação sempre foi uma das coisas que mais me encanta em você.", videoUrl: "./videos/msg-15.mp4" },
+      { numero: 14, ano: 1994, horario: "12:33", tipo: "video", titulo: "Renato Primo, esposa e filhinha", texto: "Um abraço apertado do primo Renato, da esposa e da filhinha! 🎥", videoUrl: "./videos/msg-14.mp4" },
+      { numero: 15, ano: 1995, horario: "12:49", tipo: "video", titulo: "Brisa Prima", texto: "Sua prima Brisa passou por aqui para deixar um recado cheio de carinho! 🎥", videoUrl: "./videos/msg-15.mp4" },
       { numero: 16, ano: 1996, horario: "13:05", tipo: "texto", titulo: "15 Anos (1996)", texto: "15 anos! O começo de uma juventude cheia de planos e coragem.", videoUrl: "./videos/msg-16.mp4" },
-      { numero: 17, ano: 1997, horario: "13:22", tipo: "texto", titulo: "Ano 1997", texto: "Você sempre soube equilibrar doçura com uma força admirável.", videoUrl: "./videos/msg-17.mp4" },
-      { numero: 18, ano: 1998, horario: "13:38", tipo: "texto", titulo: "Ano 1998", texto: "Tempo de grandes aprendizados e amizades que ficaram para a vida.", videoUrl: "./videos/msg-18.mp4" },
+      { numero: 17, ano: 1997, horario: "13:22", tipo: "video", titulo: "Prima Ângela", texto: "Um recado especial da prima Ângela para comemorar os seus 45 anos! 🎥", videoUrl: "./videos/msg-17.mp4" },
+      { numero: 18, ano: 1998, horario: "13:38", tipo: "video", titulo: "Primos Igor, Nanda e Guilherme", texto: "Uma homenagem cheia de alegria dos primos Igor, Nanda e Guilherme! 🎥", videoUrl: "./videos/msg-18.mp4" },
       { numero: 19, ano: 1999, horario: "13:55", tipo: "texto", titulo: "Ano 1999", texto: "Preparando a mala e o coração para um dos capítulos mais marcantes da sua história...", videoUrl: "./videos/msg-19.mp4" },
       { numero: 20, ano: 2000, horario: "14:11", tipo: "video", titulo: "Campina Grande (25 anos atrás)", texto: "Há 25 anos você foi estudar em Campina Grande — e a cidade resolveu te mandar um recado especial! 🎥", videoUrl: "./videos/msg-20.mp4" },
       { numero: 21, ano: 2001, horario: "14:27", tipo: "texto", titulo: "Ano 2001", texto: "Noite de estudos, saudade de casa e muita garra: você venceu cada desafio.", videoUrl: "./videos/msg-21.mp4" },
-      { numero: 22, ano: 2002, horario: "14:44", tipo: "texto", titulo: "Ano 2002", texto: "Orgulho define ver tudo o que você construiu com tanto esforço.", videoUrl: "./videos/msg-22.mp4" },
-      { numero: 23, ano: 2003, horario: "15:00", tipo: "texto", titulo: "Ano 2003", texto: "Entre o frio da Borborema e o calor da sua força, você sempre brilhou.", videoUrl: "./videos/msg-23.mp4" },
+      { numero: 22, ano: 2002, horario: "14:44", tipo: "video", titulo: "Prima Viviane", texto: "Um beijo e uma linda homenagem da prima Viviane! 🎥", videoUrl: "./videos/msg-22.mp4" },
+      { numero: 23, ano: 2003, horario: "15:00", tipo: "video", titulo: "André (esposo da prima Viviane)", texto: "Um recado especial do André desejando muita saúde e felicidade! 🎥", videoUrl: "./videos/msg-23.mp4" },
       { numero: 24, ano: 2004, horario: "15:16", tipo: "texto", titulo: "Ano 2004", texto: "Cada capítulo vivido até aqui valeu a pena porque te trouxe onde está.", videoUrl: "./videos/msg-24.mp4" },
-      { numero: 25, ano: 2005, horario: "15:33", tipo: "texto", titulo: "Nos conhecemos (2005)", texto: "O ano em que nos conhecemos e a minha vida mudou para sempre! ❤️", videoUrl: "./videos/msg-25.mp4" },
-      { numero: 26, ano: 2006, horario: "15:49", tipo: "texto", titulo: "Nosso casamento (2006)", texto: "O ano do nosso casamento! Começamos aqui a construir a nossa linda família. 💍", videoUrl: "./videos/msg-26.mp4" },
+      { numero: 25, ano: 2005, horario: "15:33", tipo: "texto", titulo: "Nos conhecemos", texto: "O ano em que nos conhecemos e a minha vida mudou para sempre! ❤️", videoUrl: "./videos/msg-25.mp4" },
+      { numero: 26, ano: 2006, horario: "15:49", tipo: "texto", titulo: "Nosso casamento", texto: "O ano do nosso casamento! Começamos aqui a construir a nossa linda família. 💍", videoUrl: "./videos/msg-26.mp4" },
       { numero: 27, ano: 2007, horario: "16:05", tipo: "video", titulo: "Filha de 18 anos", texto: "O ano em que o maior presente chegou: uma homenagem especial dos seus 18 anos de maternidade! 🎥", videoUrl: "./videos/msg-27.mp4" },
       { numero: 28, ano: 2008, horario: "16:22", tipo: "texto", titulo: "Ano 2008", texto: "Ver você como mãe é uma das coisas mais bonitas que já testemunhei.", videoUrl: "./videos/msg-28.mp4" },
       { numero: 29, ano: 2009, horario: "16:38", tipo: "texto", titulo: "Ano 2009", texto: "Obrigado por ser o alicerce, o carinho e o porto seguro da nossa casa.", videoUrl: "./videos/msg-29.mp4" },
       { numero: 30, ano: 2010, horario: "16:55", tipo: "video", titulo: "Filha de 15 anos", texto: "Mais um amor chegando para multiplicar a alegria da nossa família! 🎥", videoUrl: "./videos/msg-30.mp4" },
       { numero: 31, ano: 2011, horario: "17:11", tipo: "texto", titulo: "30 Anos (2011)", texto: "30 anos de vida, com a casa mais cheia, mais barulhenta e muito mais feliz.", videoUrl: "./videos/msg-31.mp4" },
-      { numero: 32, ano: 2012, horario: "17:27", tipo: "texto", titulo: "Ano 2012", texto: "Você transforma dias comuns em memórias inesquecíveis para todos nós.", videoUrl: "./videos/msg-32.mp4" },
+      { numero: 32, ano: 2012, horario: "17:27", tipo: "video", titulo: "Afilhado Álvaro", texto: "Uma mensagem cheia de carinho do seu afilhado Álvaro! 🎥", videoUrl: "./videos/msg-32.mp4" },
       { numero: 33, ano: 2013, horario: "17:44", tipo: "texto", titulo: "Ano 2013", texto: "Sou grato todos os dias por dividir essa caminhada ao seu lado.", videoUrl: "./videos/msg-33.mp4" },
-      { numero: 34, ano: 2014, horario: "18:00", tipo: "texto", titulo: "Ano 2014", texto: "Sua paciência, inteligência e cuidado fazem toda a diferença.", videoUrl: "./videos/msg-34.mp4" },
+      { numero: 34, ano: 2014, horario: "18:00", tipo: "video", titulo: "Sobrinho Márcio Vitor (Galego)", texto: "Um recado especial do sobrinho Márcio Vitor (Galego) para a tia querida! 🎥", videoUrl: "./videos/msg-34.mp4" },
       { numero: 35, ano: 2015, horario: "18:16", tipo: "texto", titulo: "Ano 2015", texto: "O tempo passa rápido, mas o meu amor e admiração por você só crescem.", videoUrl: "./videos/msg-35.mp4" },
       { numero: 36, ano: 2016, horario: "18:33", tipo: "video", titulo: "Filho(a) de 9 anos", texto: "Mais um capítulo lindo da nossa família mandando um beijo gigante! 🎥", videoUrl: "./videos/msg-36.mp4" },
       { numero: 37, ano: 2017, horario: "18:49", tipo: "texto", titulo: "Ano 2017", texto: "Coração de mãe sempre cabe mais um — e o seu transborda amor.", videoUrl: "./videos/msg-37.mp4" },
-      { numero: 38, ano: 2018, horario: "19:05", tipo: "texto", titulo: "Ano 2018", texto: "Obrigado pela parceria na vida e no trabalho, lado a lado em tudo.", videoUrl: "./videos/msg-38.mp4" },
+      { numero: 38, ano: 2018, horario: "19:05", tipo: "video", titulo: "Domício e Narjara (Amigos de viagens e trabalho)", texto: "Uma homenagem especial dos grandes amigos de viagens e trabalho Domício e Narjara! 🎥", videoUrl: "./videos/msg-38.mp4" },
       { numero: 39, ano: 2019, horario: "19:22", tipo: "texto", titulo: "Ano 2019", texto: "Que nunca te falte paz, saúde e motivos para se orgulhar de quem você é.", videoUrl: "./videos/msg-39.mp4" },
       { numero: 40, ano: 2020, horario: "19:38", tipo: "texto", titulo: "Ano 2020", texto: "Mesmo nos anos mais difíceis, você foi luz e tranquilidade para nossa família.", videoUrl: "./videos/msg-40.mp4" },
       { numero: 41, ano: 2021, horario: "19:55", tipo: "texto", titulo: "40 Anos (2021)", texto: "40 anos de história, sabedoria e beleza em cada detalhe.", videoUrl: "./videos/msg-41.mp4" },
@@ -100,7 +100,7 @@
       { numero: 45, ano: 2026, horario: "21:00", tipo: "video", titulo: "Homenagem Final (Você)", texto: "Feliz 45 anos, meu amor! Obrigado por cada ano dessa história linda. Que venham muitos outros juntos! 🎥", videoUrl: "./videos/msg-45.mp4" }
     ];
 
-    const STORAGE_KEY = "renata_admin_45_09_21";
+    const STORAGE_KEY = "renata_admin_45_final_familia";
     let mensagens = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || JSON.parse(JSON.stringify(DADOS_PADRAO));
 
     function salvarLocal() {
@@ -155,7 +155,7 @@
     }
 
     function resetarPadrao() {
-      if (confirm("Tem certeza que deseja restaurar todas as 45 frases padrão (09:00 até 21:00)?")) {
+      if (confirm("Tem certeza que deseja restaurar todas as 45 mensagens com a lista completa da família e amigos?")) {
         mensagens = JSON.parse(JSON.stringify(DADOS_PADRAO));
         salvarLocal();
         render();
