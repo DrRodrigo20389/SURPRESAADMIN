@@ -2,270 +2,198 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>45 Anos da Renata ✨</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 45 Anos, Renata! ✨</title>
+  <script src="dados.js"></script>
   <style>
     :root {
-      --rose: #e11d48;
-      --rose-dark: #9f1239;
-      --gold: #d97706;
-      --gold-light: #fcd34d;
-      --glass: rgba(255, 255, 255, 0.88);
-      --text: #1f2937;
-      --muted: #64748b;
+      --bg1: #160912;
+      --bg2: #2d1121;
+      --rose: #f43f5e;
+      --rose-light: #fda4af;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(253, 230, 138, 0.28);
+      --text: #fff7ed;
+      --muted: #e2c6d4;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #3b1429 0%, var(--bg1) 60%, #0b0408 100%);
       color: var(--text);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(251, 207, 232, 0.75) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(254, 243, 199, 0.8) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(253, 164, 175, 0.55) 0%, transparent 50%),
-        linear-gradient(160deg, #fff5f7 0%, #fdf2f8 45%, #fffbeb 100%);
-      background-attachment: fixed;
-      padding: 28px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
       overflow-x: hidden;
     }
 
-    /* Partículas douradas sutis no fundo */
-    .sparkle-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .sparkle-dot {
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fde68a 0%, #f59e0b 100%);
-      opacity: 0.45;
-      animation: floatUp linear infinite;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
-      20% { opacity: 0.55; }
-      80% { opacity: 0.4; }
-      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-    }
-
-    /* Canvas de confete ao revelar mensagem */
-    #confettiCanvas {
+    #confetti-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 999;
+      z-index: 10;
     }
 
     .container {
+      width: 100%;
+      max-width: 680px;
       position: relative;
-      z-index: 1;
-      max-width: 460px;
-      margin: 0 auto;
+      z-index: 2;
+    }
+
+    /* CAPA DE ABERTURA */
+    .hero-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 22px;
       text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(244, 63, 94, 0.16);
+      animation: fadeUp 0.9s ease;
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(217, 119, 6, 0.25);
-      color: var(--rose-dark);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(159, 18, 57, 0.08);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(244, 63, 94, 0.22));
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       margin-bottom: 14px;
-      backdrop-filter: blur(8px);
     }
 
     h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.1rem;
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
       line-height: 1.15;
-      margin: 0 0 8px;
-      background: linear-gradient(135deg, var(--rose-dark) 0%, var(--rose) 55%, var(--gold) 100%);
+      background: linear-gradient(90deg, #fff7ed, #fde68a, #fda4af);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
-    .sub {
+    .subtitle {
+      margin: 10px auto 20px;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 1rem;
+      max-width: 480px;
       line-height: 1.5;
-      margin: 0 auto 24px;
-      max-width: 360px;
     }
 
-    .card {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 28px;
-      padding: 28px 22px;
-      box-shadow: 0 18px 45px rgba(159, 18, 57, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
-      margin-bottom: 24px;
-    }
-
-    .hero-number {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 4rem;
-      font-weight: 700;
-      line-height: 1;
-      background: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
-    }
-    .hero-caption {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .timer-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .timer {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--rose-dark);
-      letter-spacing: 0.06em;
-      margin: 6px 0 14px;
-    }
-
-    .progress-wrap {
-      background: rgba(225, 29, 72, 0.1);
-      border-radius: 999px;
-      height: 8px;
+    .intro-video-wrap {
+      position: relative;
+      border-radius: 18px;
       overflow: hidden;
-      margin: 10px 0 8px;
+      border: 2px solid rgba(253, 230, 138, 0.5);
+      box-shadow: 0 12px 35px rgba(244, 63, 94, 0.25);
+      margin: 0 auto 22px;
+      background: #000;
+      max-width: 560px;
     }
+
+    .intro-video-wrap video {
+      width: 100%;
+      display: block;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, #f43f5e, #e11d48 55%, #f59e0b);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 32px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(244, 63, 94, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 38px rgba(244, 63, 94, 0.6);
+    }
+
+    /* TELA PRINCIPAL DAS MENSAGENS */
+    .hidden { display: none !important; }
+
+    .progress-bar-wrap {
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 14px 0 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
     .progress-bar {
       height: 100%;
       width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--rose) 0%, #f59e0b 100%);
-      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .progress-text {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      transition: width 0.5s ease;
     }
 
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 16px;
-      padding: 15px 20px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.32);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-top: 12px;
-      padding: 6px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      opacity: 0.75;
-    }
-
-    /* Linha do tempo */
-    .timeline {
-      position: relative;
+    .meta-row {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .countdown-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .countdown-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .countdown-time {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline {
+      display: grid;
       gap: 16px;
-      text-align: left;
-      padding-left: 18px;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 10px;
-      bottom: 10px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--gold) 0%, rgba(225, 29, 72, 0.35) 100%);
-      border-radius: 2px;
     }
 
-    .msg-item {
-      position: relative;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+    .msg-card {
+      background: linear-gradient(155deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .msg-item::before {
-      content: "";
-      position: absolute;
-      left: -19px;
-      top: 22px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--rose);
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
-    }
-
-    .msg-item.is-video {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 247, 237, 0.95) 100%);
-      border: 1px solid rgba(217, 119, 6, 0.35);
-      box-shadow: 0 12px 30px rgba(217, 119, 6, 0.14);
-    }
-    .msg-item.is-video::before {
-      background: var(--gold);
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
-    }
-
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      padding: 20px;
+      animation: fadeUp 0.55s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .msg-header {
@@ -273,263 +201,272 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
-    .msg-meta {
-      font-size: 0.72rem;
+
+    .msg-badge {
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--rose);
-      letter-spacing: 0.03em;
-    }
-    .pill-video {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #92400e;
-      background: #fef3c7;
-      border: 1px solid #fcd34d;
-      padding: 2px 8px;
+      color: var(--gold-light);
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      padding: 4px 10px;
       border-radius: 999px;
     }
-    .msg-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.18rem;
+
+    .msg-hour {
+      font-size: 0.82rem;
+      color: var(--rose-light);
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .msg-text {
-      font-size: 0.94rem;
-      line-height: 1.55;
-      color: #334155;
-    }
-    video {
-      width: 100%;
-      border-radius: 14px;
-      margin-top: 12px;
-      background: #000;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
 
-    .hidden { display: none; }
+    .msg-title {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+
+    .msg-text {
+      margin: 0;
+      color: #f3e5ec;
+      line-height: 1.55;
+      font-size: 1rem;
+    }
+
+    .msg-video {
+      margin-top: 14px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      background: #000;
+      max-height: 420px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      color: var(--muted);
+    }
+
+    .footer-actions {
+      margin-top: 22px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { color: #fff; border-color: var(--rose-light); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
-  <div class="sparkle-bg" id="sparkleBg"></div>
-  <canvas id="confettiCanvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
 
   <div class="container">
-    <div class="badge" id="badge">✨ Edição Especial • 1981–2026</div>
-    <h1>Feliz Aniversário, Renata</h1>
-    <p class="sub">45 anos de uma história inesquecível, contada em 45 surpresas ao longo do seu dia.</p>
+    <!-- CAPA DE ABERTURA COM VÍDEO -->
+    <div id="hero" class="hero-card">
+      <div class="badge">✨ Edição Especial • 1981 – 2026</div>
+      <h1>Feliz 45 Anos, Renata!</h1>
+      <p class="subtitle">Preparamos uma linha do tempo com 45 momentos, mensagens e surpresas de quem te ama ao longo do dia inteiro.</p>
 
-    <div class="card" id="startCard">
-      <div class="hero-number">45</div>
-      <div class="hero-caption">Anos de Vida &amp; Amor</div>
-      <p style="margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; line-height: 1.5;">
-        Prepare o coração: ao longo do dia, cada capítulo da sua história vai se abrir aqui com mensagens e vídeos especiais.
-      </p>
-      <button class="btn btn-primary" onclick="iniciar()">✨ Abrir Minha Surpresa</button>
-    </div>
-
-    <div class="card hidden" id="activeCard">
-      <div class="timer-label" id="nextLabel">Próxima surpresa em</div>
-      <div class="timer" id="countdown">--:--:--</div>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar"></div>
+      <div class="intro-video-wrap">
+        <video id="intro-video" src="./videos/abertura.mp4" controls playsinline preload="metadata"></video>
       </div>
-      <div class="progress-text" id="progress">0 de 45 reveladas</div>
-      <button class="btn btn-ghost" onclick="testarProxima()">🧪 Testar próxima mensagem agora</button>
+
+      <button class="btn-start" onclick="abrirSurpresa()">✨ Abrir Minha Surpresa</button>
     </div>
 
-    <div class="timeline" id="msgList"></div>
+    <!-- ÁREA DA LINHA DO TEMPO -->
+    <div id="app" class="hidden">
+      <div style="text-align:center; margin-bottom: 10px;">
+        <div class="badge">❤️ 45 Anos de História</div>
+        <h1 style="font-size: 1.9rem;">Linha do Tempo da Renata</h1>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="meta-row">
+        <span id="meta-count">0 de 45 reveladas</span>
+        <span id="meta-pct">0%</span>
+      </div>
+
+      <div id="countdown-box" class="countdown-box hidden">
+        <div class="countdown-title">Próxima surpresa em</div>
+        <div id="countdown-time" class="countdown-time">00:00:00</div>
+        <div id="countdown-sub" style="font-size:0.82rem; color:#e2c6d4; margin-top:4px;"></div>
+      </div>
+
+      <div id="timeline" class="timeline"></div>
+
+      <div class="footer-actions">
+        <button class="btn-ghost" onclick="voltarCapa()">🎬 Rever vídeo de abertura</button>
+        <button class="btn-ghost" onclick="testarProxima()">⏩ Testar próxima mensagem agora</button>
+      </div>
+    </div>
   </div>
 
-  <script src="./dados.js"></script>
   <script>
-    // Cria partículas douradas suaves no fundo
-    (function criarBrilhos() {
-      const bg = document.getElementById("sparkleBg");
-      for (let i = 0; i < 18; i++) {
-        const d = document.createElement("div");
-        d.className = "sparkle-dot";
-        d.style.left = Math.random() * 100 + "%";
-        d.style.animationDuration = (10 + Math.random() * 14) + "s";
-        d.style.animationDelay = (-Math.random() * 16) + "s";
-        bg.appendChild(d);
-      }
-    })();
-
-    // Efeito de confete dourado/rosé ao revelar uma mensagem
-    function soltarConfete() {
-      const canvas = document.getElementById("confettiCanvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const cores = ["#e11d48", "#fb7185", "#f59e0b", "#fcd34d", "#fff1f2"];
-      const pecas = Array.from({ length: 65 }, () => ({
-        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
-        y: canvas.height * 0.28,
-        vx: (Math.random() - 0.5) * 11,
-        vy: -Math.random() * 9 - 3,
-        size: 5 + Math.random() * 6,
-        cor: cores[Math.floor(Math.random() * cores.length)],
-        rot: Math.random() * 360,
-        vrot: (Math.random() - 0.5) * 12,
-        life: 1
-      }));
-
-      function animar() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let ativos = false;
-        pecas.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.28;
-          p.rot += p.vrot;
-          p.life -= 0.012;
-          if (p.life > 0) {
-            ativos = true;
-            ctx.save();
-            ctx.globalAlpha = p.life;
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rot * Math.PI) / 180);
-            ctx.fillStyle = p.cor;
-            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-            ctx.restore();
-          }
-        });
-        if (ativos) requestAnimationFrame(animar);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      animar();
-    }
-
-    function carregarMensagens() {
-      if (window.SURPRESA_DATA) {
-        try {
-          return JSON.parse(decodeURIComponent(escape(atob(window.SURPRESA_DATA))));
-        } catch (e) {}
-      }
-      return Array.from({ length: 45 }, (_, i) => ({
-        numero: i + 1,
-        ano: 1981 + i,
-        titulo: `Capítulo ${i + 1}`,
-        horario: "08:00",
-        tipo: "texto",
-        texto: `Surpresa de exemplo nº ${i + 1} (exporte o dados.js pelo admin.html para personalizar!).`,
-        videoUrl: ""
-      }));
-    }
-
-    const MENSAGENS = carregarMensagens();
-    const KEY = "renata_surpresa_45_estado";
-    let estado = JSON.parse(localStorage.getItem(KEY) || "null") || { iniciado: false, reveladas: [] };
-
-    function salvar() { localStorage.setItem(KEY, JSON.stringify(estado)); }
-
-    function notificar(titulo, corpo) {
-      if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification(titulo, { body: corpo });
+    function decodificarDados() {
+      if (!window.SURPRESA_DATA) return [];
+      try {
+        const json = decodeURIComponent(escape(atob(window.SURPRESA_DATA)));
+        return JSON.parse(json);
+      } catch (e) {
+        return [];
       }
     }
 
-    function parseHoje(hhmm) {
-      const [h, m] = hhmm.split(":").map(Number);
-      const d = new Date(); d.setHours(h, m, 0, 0); return d;
-    }
+    const mensagens = decodificarDados();
+    let liberadasTeste = Number(localStorage.getItem("renata_teste_qtd") || "0");
+    let timerId = null;
 
-    async function iniciar() {
-      if ("Notification" in window && Notification.permission === "default") {
-        try { await Notification.requestPermission(); } catch (e) {}
-      }
-      estado.iniciado = true;
-      salvar();
-      soltarConfete();
+    function abrirSurpresa() {
+      const vid = document.getElementById("intro-video");
+      if (vid) vid.pause();
+      document.getElementById("hero").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      soltarConfetes();
       atualizarTela();
-      verificar();
+      if (!timerId) timerId = setInterval(atualizarTela, 1000);
+    }
+
+    function voltarCapa() {
+      document.getElementById("app").classList.add("hidden");
+      document.getElementById("hero").classList.remove("hidden");
     }
 
     function testarProxima() {
-      const idx = MENSAGENS.findIndex((_, i) => !estado.reveladas.includes(i));
-      if (idx === -1) return;
-      estado.reveladas.push(idx);
-      salvar();
-      soltarConfete();
-      notificar(`🎁 #${MENSAGENS[idx].numero} • ${MENSAGENS[idx].titulo}`, MENSAGENS[idx].texto);
-      renderizar();
-    }
-
-    function verificar() {
-      if (!estado.iniciado) return;
-      const agora = new Date();
-      let mudou = false;
-      MENSAGENS.forEach((m, i) => {
-        if (!estado.reveladas.includes(i) && agora >= parseHoje(m.horario)) {
-          estado.reveladas.push(i);
-          mudou = true;
-          notificar(`💝 #${m.numero} • ${m.titulo}`, m.texto);
-        }
-      });
-      if (mudou) { salvar(); soltarConfete(); renderizar(); }
-
-      const total = MENSAGENS.length;
-      const feitas = estado.reveladas.length;
-      const pct = Math.round((feitas / total) * 100);
-      document.getElementById("progressBar").style.width = `${pct}%`;
-      document.getElementById("progress").textContent = `${feitas} de ${total} surpresas reveladas (${pct}%)`;
-
-      const prox = MENSAGENS.find((_, i) => !estado.reveladas.includes(i));
-      if (!prox) {
-        document.getElementById("nextLabel").textContent = "Todas as 45 surpresas foram reveladas! 🎉";
-        document.getElementById("countdown").textContent = "❤️";
-        return;
+      if (liberadasTeste < mensagens.length) {
+        liberadasTeste++;
+        localStorage.setItem("renata_teste_qtd", String(liberadasTeste));
+        soltarConfetes();
+        atualizarTela();
       }
-      const diff = Math.max(0, Math.floor((parseHoje(prox.horario) - agora) / 1000));
-      const h = String(Math.floor(diff / 3600)).padStart(2, "0");
-      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
-      const s = String(diff % 60).padStart(2, "0");
-      document.getElementById("nextLabel").textContent = `Próxima (#${prox.numero} • ${prox.ano}) às ${prox.horario}`;
-      document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
     }
 
-    function renderizar() {
-      const list = document.getElementById("msgList");
-      list.innerHTML = "";
-      [...estado.reveladas].reverse().forEach(i => {
-        const m = MENSAGENS[i];
-        const ehVideo = m.tipo === "video" && m.videoUrl;
-        const div = document.createElement("div");
-        div.className = "msg-item" + (ehVideo ? " is-video" : "");
-        const videoHtml = ehVideo
-          ? `<video src="${m.videoUrl}" controls playsinline preload="metadata"></video>`
-          : "";
-        div.innerHTML = `
-          <div class="msg-header">
-            <span class="msg-meta">⏰ ${m.horario} • #${m.numero} de ${MENSAGENS.length} • ${m.ano}</span>
-            ${ehVideo ? '<span class="pill-video">🎥 Vídeo Especial</span>' : ''}
-          </div>
-          <div class="msg-title">${m.titulo}</div>
-          <div class="msg-text">${m.texto}</div>
-          ${videoHtml}
-        `;
-        list.appendChild(div);
-      });
+    function horaParaDataHoje(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      const d = new Date();
+      d.setHours(h, m, 0, 0);
+      return d;
     }
 
     function atualizarTela() {
-      if (estado.iniciado) {
-        document.getElementById("startCard").classList.add("hidden");
-        document.getElementById("activeCard").classList.remove("hidden");
-        document.getElementById("badge").textContent = "✨ Linha do Tempo Ativa";
-        renderizar();
+      const agora = new Date();
+      const liberadas = mensagens.filter((m, idx) => {
+        const dataMsg = horaParaDataHoje(m.horario);
+        return agora >= dataMsg || idx < liberadasTeste;
+      });
+
+      const pct = mensagens.length ? Math.round((liberadas.length / mensagens.length) * 100) : 0;
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("meta-count").textContent = `${liberadas.length} de ${mensagens.length} reveladas`;
+      document.getElementById("meta-pct").textContent = `${pct}%`;
+
+      // Próxima mensagem para contagem regressiva
+      const proxima = mensagens.find((m, idx) => {
+        const dataMsg = horaParaDataHoje(m.horario);
+        return agora < dataMsg && idx >= liberadasTeste;
+      });
+
+      const box = document.getElementById("countdown-box");
+      if (proxima) {
+        box.classList.remove("hidden");
+        const diff = Math.max(0, horaParaDataHoje(proxima.horario) - agora);
+        const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        document.getElementById("countdown-time").textContent = `${h}:${m}:${s}`;
+        document.getElementById("countdown-sub").textContent = `Mensagem #${proxima.numero} (${proxima.ano}) às ${proxima.horario}`;
+      } else {
+        box.classList.add("hidden");
       }
+
+      const tl = document.getElementById("timeline");
+      // Evita recriar os cards de vídeo se nada mudou (não interrompe o vídeo tocando)
+      if (tl.dataset.qtd === String(liberadas.length)) return;
+      tl.dataset.qtd = String(liberadas.length);
+
+      if (liberadas.length === 0) {
+        tl.innerHTML = `<div class="empty-state">A primeira surpresa abre às <strong>${mensagens[0]?.horario || "09:00"}</strong>. Fique de olho no relógio acima! ✨</div>`;
+        return;
+      }
+
+      tl.innerHTML = "";
+      [...liberadas].reverse().forEach(m => {
+        const card = document.createElement("div");
+        card.className = "msg-card";
+        const videoHtml = (m.tipo === "video" && m.videoUrl)
+          ? `<video class="msg-video" src="${m.videoUrl}" controls playsinline preload="metadata"></video>`
+          : "";
+        card.innerHTML = `
+          <div class="msg-header">
+            <span class="msg-badge">#${m.numero} • Ano ${m.ano}</span>
+            <span class="msg-hour">⏰ ${m.horario}</span>
+          </div>
+          <h3 class="msg-title">${m.titulo}</h3>
+          <p class="msg-text">${m.texto}</p>
+          ${videoHtml}
+        `;
+        tl.appendChild(card);
+      });
     }
 
-    atualizarTela();
-    setInterval(verificar, 1000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) verificar(); });
+    // Confetes suaves
+    function soltarConfetes() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const cores = ["#f43f5e", "#fde68a", "#f59e0b", "#fda4af", "#ffffff"];
+      const pecas = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        r: 4 + Math.random() * 5,
+        c: cores[Math.floor(Math.random() * cores.length)],
+        vy: 2 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2
+      }));
+      let frames = 0;
+      function anim() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pecas.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        if (++frames < 140) requestAnimationFrame(anim);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      anim();
+    }
+
+    // Solta confetes discretos logo ao abrir a capa
+    window.addEventListener("load", soltarConfetes);
   </script>
 </body>
 </html>
