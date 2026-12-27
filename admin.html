@@ -31,7 +31,7 @@
   <div class="top">
     <div>
       <h1>⚙️ Painel de Controle — 45 Anos da Renata</h1>
-      <p class="sub">Todas as <strong>45 mensagens</strong> estão destravadas como <strong>Texto + Vídeo</strong> (de <strong>09:00 até 21:00</strong>), já incluindo o <strong>Sobrinho e Afilhado Lucas (#33)</strong>. Ao final, clique em <strong>Baixar dados.js</strong>.</p>
+      <p class="sub">Todas as <strong>45 mensagens</strong> estão sincronizadas com o <code>index.html</code> (de <strong>09:00 até 21:00</strong>), incluindo <strong>Tio Zé (#6)</strong>, <strong>Lucas (#33)</strong> e <strong>Domício e Narjara (#38)</strong>.</p>
     </div>
     <div class="actions">
       <button class="btn-sec" onclick="distribuirHorarios()">⏱️ Redistribuir (09:00 até 21:00)</button>
@@ -100,7 +100,7 @@
       { numero: 45, ano: 2026, horario: "21:00", tipo: "video", titulo: "Homenagem Final (Você)", texto: "Feliz 45 anos, meu amor! Obrigado por cada ano dessa história linda. Que venham muitos outros juntos! 🎥", videoUrl: "./videos/msg-45.mp4" }
     ];
 
-    const STORAGE_KEY = "renata_admin_45_com_lucas";
+    const STORAGE_KEY = "renata_admin_45_sync_final";
     let mensagens = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || JSON.parse(JSON.stringify(DADOS_PADRAO));
 
     function salvarLocal() {
@@ -155,7 +155,7 @@
     }
 
     function resetarPadrao() {
-      if (confirm("Tem certeza que deseja restaurar todas as 45 mensagens com o Sobrinho e Afilhado Lucas (#33)?")) {
+      if (confirm("Tem certeza que deseja restaurar todas as 45 mensagens sincronizadas?")) {
         mensagens = JSON.parse(JSON.stringify(DADOS_PADRAO));
         salvarLocal();
         render();
