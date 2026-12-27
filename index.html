@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Feliz 45 Anos, Renata! ✨</title>
-  <script>
-    // Carrega dados.js sem cache velho do navegador
-    document.write('<script src="dados.js?v=' + Date.now() + '"><\/script>');
-  </script>
   <style>
     :root {
       --bg1: #160912;
@@ -314,7 +310,7 @@
   </div>
 
   <script>
-    const DADOS_RESERVA = [
+    const MENSAGENS_OFICIAIS = [
       { numero: 1, ano: 1981, horario: "09:00", tipo: "video", titulo: "Mamãe Jacinta", texto: "Tudo começou aqui: uma homenagem cheia de amor da mamãe Jacinta para comemorar os seus 45 anos! 🎥", videoUrl: "./videos/msg-01.mp4" },
       { numero: 2, ano: 1982, horario: "09:16", tipo: "video", titulo: "Papai Laci", texto: "Um recado especial do papai Laci, cheio de orgulho da filha maravilhosa que você é desde o primeiro dia. 🎥", videoUrl: "./videos/msg-02.mp4" },
       { numero: 3, ano: 1983, horario: "09:33", tipo: "video", titulo: "Vovó Glorinha", texto: "Um abraço gigante da vovó Glorinha com todo carinho e bênçãos para a sua vida! 🎥", videoUrl: "./videos/msg-03.mp4" },
@@ -362,18 +358,7 @@
       { numero: 45, ano: 2026, horario: "21:00", tipo: "video", titulo: "Homenagem Final (Você)", texto: "Feliz 45 anos, meu amor! Obrigado por cada ano dessa história linda. Que venham muitos outros juntos! 🎥", videoUrl: "./videos/msg-45.mp4" }
     ];
 
-    function decodificarDados() {
-      if (!window.SURPRESA_DATA) return DADOS_RESERVA;
-      try {
-        const json = decodeURIComponent(escape(atob(window.SURPRESA_DATA)));
-        const parsed = JSON.parse(json);
-        return Array.isArray(parsed) && parsed.length === 45 ? parsed : DADOS_RESERVA;
-      } catch (e) {
-        return DADOS_RESERVA;
-      }
-    }
-
-    const mensagens = decodificarDados();
+    const mensagens = MENSAGENS_OFICIAIS;
     let liberadasTeste = Number(localStorage.getItem("renata_teste_qtd") || "0");
     let timerId = null;
 
