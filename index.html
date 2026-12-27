@@ -3,318 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz 45 Anos, Renata! ✨</title>
-  <script>
-    // Carrega dados.js sem cache velho do navegador
-    document.write('<script src="dados.js?v=' + Date.now() + '"><\/script>');
-  </script>
+  <title>Painel Admin — 45 Anos da Renata</title>
   <style>
-    :root {
-      --bg1: #160912;
-      --bg2: #2d1121;
-      --rose: #f43f5e;
-      --rose-light: #fda4af;
-      --gold: #f59e0b;
-      --gold-light: #fde68a;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(253, 230, 138, 0.28);
-      --text: #fff7ed;
-      --muted: #e2c6d4;
-    }
-
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #3b1429 0%, var(--bg1) 60%, #0b0408 100%);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 14px;
-      overflow-x: hidden;
-    }
-
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 680px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* CAPA DE ABERTURA */
-    .hero-card {
-      background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 28px 22px;
-      text-align: center;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(244, 63, 94, 0.16);
-      animation: fadeUp 0.9s ease;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(244, 63, 94, 0.22));
-      border: 1px solid rgba(253, 230, 138, 0.45);
-      color: var(--gold-light);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.8rem, 5vw, 2.7rem);
-      line-height: 1.15;
-      background: linear-gradient(90deg, #fff7ed, #fde68a, #fda4af);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      margin: 10px auto 20px;
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 480px;
-      line-height: 1.5;
-    }
-
-    .intro-video-wrap {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 2px solid rgba(253, 230, 138, 0.5);
-      box-shadow: 0 12px 35px rgba(244, 63, 94, 0.25);
-      margin: 0 auto 22px;
-      background: #000;
-      max-width: 340px;
-    }
-
-    .intro-video-wrap video {
-      width: 100%;
-      height: auto;
-      display: block;
-      max-height: 60vh;
-      object-fit: contain;
-    }
-
-    .btn-start {
-      background: linear-gradient(135deg, #f43f5e, #e11d48 55%, #f59e0b);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 15px 32px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(244, 63, 94, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-start:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 16px 38px rgba(244, 63, 94, 0.6);
-    }
-
-    .hidden { display: none !important; }
-
-    .progress-bar-wrap {
-      background: rgba(255,255,255,0.08);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin: 14px 0 8px;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--rose));
-      transition: width 0.5s ease;
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--gold-light);
-      margin-bottom: 18px;
-      font-weight: 600;
-    }
-
-    .countdown-box {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(253, 230, 138, 0.35);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .countdown-title {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-light);
-      margin-bottom: 4px;
-    }
-
-    .countdown-time {
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: #fff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timeline { display: grid; gap: 16px; }
-
-    .msg-card {
-      background: linear-gradient(155deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      animation: fadeUp 0.55s ease;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .msg-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .msg-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(253, 230, 138, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .msg-hour { font-size: 0.82rem; color: var(--rose-light); font-weight: 700; }
-    .msg-title { margin: 0 0 8px; font-size: 1.25rem; color: #fff; }
-    .msg-text { margin: 0; color: #f3e5ec; line-height: 1.55; font-size: 1rem; }
-
-    .msg-video {
-      margin-top: 14px;
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid rgba(253, 230, 138, 0.35);
-      background: #000;
-      max-height: 70vh;
-      object-fit: contain;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 18px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 18px;
-      color: var(--muted);
-    }
-
-    .footer-actions {
-      margin-top: 22px;
-      text-align: center;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-ghost {
-      background: rgba(255,255,255,0.08);
-      color: var(--muted);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .btn-ghost:hover { color: #fff; border-color: var(--rose-light); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #f43f5e; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .top { max-width: 980px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-sec { background: #334155; color: #fff; }
+    .list { max-width: 980px; margin: 0 auto; display: grid; gap: 12px; }
+    .item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 105px 135px 1fr; gap: 10px; align-items: start; }
+    .item.video-slot { border-color: #f43f5e88; background: #261b2e; }
+    @media (max-width: 700px) { .item { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, textarea { width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.9rem; }
+    textarea { min-height: 54px; resize: vertical; }
+    .tag { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: #334155; color: #fde68a; margin-bottom: 6px; font-weight: 700; }
+    .tag-video { background: #f43f5e33; color: #fda4af; }
+    .full { grid-column: 1 / -1; }
   </style>
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
-
-  <div class="container">
-    <!-- CAPA DE ABERTURA -->
-    <div id="hero" class="hero-card">
-      <div class="badge">✨ Edição Especial • 1981 – 2026</div>
-      <h1>Feliz 45 Anos, Renata!</h1>
-      <p class="subtitle">Preparamos uma linha do tempo com 45 momentos, mensagens e surpresas de quem te ama ao longo do dia inteiro.</p>
-
-      <div class="intro-video-wrap">
-        <video id="intro-video" src="./videos/abertura.mp4" controls playsinline preload="metadata"></video>
-      </div>
-
-      <button class="btn-start" onclick="abrirSurpresa()">✨ Abrir Minha Surpresa</button>
+  <div class="top">
+    <div>
+      <h1>⚙️ Painel de Controle — 45 Anos da Renata</h1>
+      <p class="sub">Todas as <strong>45 mensagens</strong> estão destravadas como <strong>Texto + Vídeo</strong> (de <strong>09:00 até 21:00</strong>), já incluindo o <strong>Sobrinho e Afilhado Lucas (#33)</strong>. Ao final, clique em <strong>Baixar dados.js</strong>.</p>
     </div>
-
-    <!-- ÁREA DA LINHA DO TEMPO -->
-    <div id="app" class="hidden">
-      <div style="text-align:center; margin-bottom: 10px;">
-        <div class="badge">❤️ 45 Anos de História</div>
-        <h1 style="font-size: 1.9rem;">Linha do Tempo da Renata</h1>
-      </div>
-
-      <div class="progress-bar-wrap">
-        <div id="progress-bar" class="progress-bar"></div>
-      </div>
-      <div class="meta-row">
-        <span id="meta-count">0 de 45 reveladas</span>
-        <span id="meta-pct">0%</span>
-      </div>
-
-      <div id="countdown-box" class="countdown-box hidden">
-        <div class="countdown-title">Próxima surpresa em</div>
-        <div id="countdown-time" class="countdown-time">00:00:00</div>
-        <div id="countdown-sub" style="font-size:0.82rem; color:#e2c6d4; margin-top:4px;"></div>
-      </div>
-
-      <div id="timeline" class="timeline"></div>
-
-      <div class="footer-actions">
-        <button class="btn-ghost" onclick="voltarCapa()">🎬 Rever vídeo de abertura</button>
-        <button class="btn-ghost" onclick="testarProxima()">⏩ Testar próxima mensagem agora</button>
-      </div>
+    <div class="actions">
+      <button class="btn-sec" onclick="distribuirHorarios()">⏱️ Redistribuir (09:00 até 21:00)</button>
+      <button class="btn-sec" onclick="resetarPadrao()">🔄 Restaurar lista padrão</button>
+      <button class="btn-primary" onclick="exportarDados()">💾 Baixar dados.js</button>
     </div>
   </div>
 
+  <div class="list" id="lista"></div>
+
   <script>
-    const DADOS_RESERVA = [
+    function gerarHora(idx) {
+      const inicioMin = 9 * 60;  // 09:00 (540 min)
+      const fimMin = 21 * 60;    // 21:00 (1260 min)
+      const totalMin = Math.round(inicioMin + (idx * (fimMin - inicioMin)) / 44);
+      const h = String(Math.floor(totalMin / 60)).padStart(2, "0");
+      const m = String(totalMin % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    const DADOS_PADRAO = [
       { numero: 1, ano: 1981, horario: "09:00", tipo: "video", titulo: "Mamãe Jacinta", texto: "Tudo começou aqui: uma homenagem cheia de amor da mamãe Jacinta para comemorar os seus 45 anos! 🎥", videoUrl: "./videos/msg-01.mp4" },
       { numero: 2, ano: 1982, horario: "09:16", tipo: "video", titulo: "Papai Laci", texto: "Um recado especial do papai Laci, cheio de orgulho da filha maravilhosa que você é desde o primeiro dia. 🎥", videoUrl: "./videos/msg-02.mp4" },
       { numero: 3, ano: 1983, horario: "09:33", tipo: "video", titulo: "Vovó Glorinha", texto: "Um abraço gigante da vovó Glorinha com todo carinho e bênçãos para a sua vida! 🎥", videoUrl: "./videos/msg-03.mp4" },
@@ -347,7 +85,7 @@
       { numero: 30, ano: 2010, horario: "16:55", tipo: "video", titulo: "Filha de 15 anos", texto: "Mais um amor chegando para multiplicar a alegria da nossa família! 🎥", videoUrl: "./videos/msg-30.mp4" },
       { numero: 31, ano: 2011, horario: "17:11", tipo: "video", titulo: "30 Anos (2011)", texto: "30 anos de vida, com a casa mais cheia, mais barulhenta e muito mais feliz.", videoUrl: "./videos/msg-31.mp4" },
       { numero: 32, ano: 2012, horario: "17:27", tipo: "video", titulo: "Afilhado Álvaro", texto: "Uma mensagem cheia de carinho do seu afilhado Álvaro! 🎥", videoUrl: "./videos/msg-32.mp4" },
-      { numero: 33, ano: 2013, horario: "17:44", tipo: "video", titulo: "Ano 2013", texto: "Sou grato todos os dias por dividir essa caminhada ao seu lado.", videoUrl: "./videos/msg-33.mp4" },
+      { numero: 33, ano: 2013, horario: "17:44", tipo: "video", titulo: "Sobrinho e Afilhado Lucas", texto: "Uma homenagem cheia de carinho do seu sobrinho e afilhado Lucas! 🎥", videoUrl: "./videos/msg-33.mp4" },
       { numero: 34, ano: 2014, horario: "18:00", tipo: "video", titulo: "Sobrinho Márcio Vitor (Galego)", texto: "Um recado especial do sobrinho Márcio Vitor (Galego) para a tia querida! 🎥", videoUrl: "./videos/msg-34.mp4" },
       { numero: 35, ano: 2015, horario: "18:16", tipo: "video", titulo: "Ano 2015", texto: "O tempo passa rápido, mas o meu amor e admiração por você só crescem.", videoUrl: "./videos/msg-35.mp4" },
       { numero: 36, ano: 2016, horario: "18:33", tipo: "video", titulo: "Filho(a) de 9 anos", texto: "Mais um capítulo lindo da nossa família mandando um beijo gigante! 🎥", videoUrl: "./videos/msg-36.mp4" },
@@ -362,142 +100,80 @@
       { numero: 45, ano: 2026, horario: "21:00", tipo: "video", titulo: "Homenagem Final (Você)", texto: "Feliz 45 anos, meu amor! Obrigado por cada ano dessa história linda. Que venham muitos outros juntos! 🎥", videoUrl: "./videos/msg-45.mp4" }
     ];
 
-    function decodificarDados() {
-      if (!window.SURPRESA_DATA) return DADOS_RESERVA;
-      try {
-        const json = decodeURIComponent(escape(atob(window.SURPRESA_DATA)));
-        const parsed = JSON.parse(json);
-        return Array.isArray(parsed) && parsed.length === 45 ? parsed : DADOS_RESERVA;
-      } catch (e) {
-        return DADOS_RESERVA;
-      }
+    const STORAGE_KEY = "renata_admin_45_com_lucas";
+    let mensagens = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || JSON.parse(JSON.stringify(DADOS_PADRAO));
+
+    function salvarLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(mensagens));
     }
 
-    const mensagens = decodificarDados();
-    let liberadasTeste = Number(localStorage.getItem("renata_teste_qtd") || "0");
-    let timerId = null;
-
-    function abrirSurpresa() {
-      const vid = document.getElementById("intro-video");
-      if (vid) vid.pause();
-      document.getElementById("hero").classList.add("hidden");
-      document.getElementById("app").classList.remove("hidden");
-      soltarConfetes();
-      atualizarTela();
-      if (!timerId) timerId = setInterval(atualizarTela, 1000);
-    }
-
-    function voltarCapa() {
-      document.getElementById("app").classList.add("hidden");
-      document.getElementById("hero").classList.remove("hidden");
-    }
-
-    function testarProxima() {
-      if (liberadasTeste < mensagens.length) {
-        liberadasTeste++;
-        localStorage.setItem("renata_teste_qtd", String(liberadasTeste));
-        soltarConfetes();
-        atualizarTela();
-      }
-    }
-
-    function horaParaDataHoje(hhmm) {
-      const [h, m] = hhmm.split(":").map(Number);
-      const d = new Date();
-      d.setHours(h, m, 0, 0);
-      return d;
-    }
-
-    function atualizarTela() {
-      const agora = new Date();
-      const liberadas = mensagens.filter((m, idx) => {
-        const dataMsg = horaParaDataHoje(m.horario);
-        return agora >= dataMsg || idx < liberadasTeste;
-      });
-
-      const pct = mensagens.length ? Math.round((liberadas.length / mensagens.length) * 100) : 0;
-      document.getElementById("progress-bar").style.width = pct + "%";
-      document.getElementById("meta-count").textContent = `${liberadas.length} de ${mensagens.length} reveladas`;
-      document.getElementById("meta-pct").textContent = `${pct}%`;
-
-      const proxima = mensagens.find((m, idx) => {
-        const dataMsg = horaParaDataHoje(m.horario);
-        return agora < dataMsg && idx >= liberadasTeste;
-      });
-
-      const box = document.getElementById("countdown-box");
-      if (proxima) {
-        box.classList.remove("hidden");
-        const diff = Math.max(0, horaParaDataHoje(proxima.horario) - agora);
-        const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
-        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-        document.getElementById("countdown-time").textContent = `${h}:${m}:${s}`;
-        document.getElementById("countdown-sub").textContent = `Mensagem #${proxima.numero} (${proxima.ano}) às ${proxima.horario}`;
-      } else {
-        box.classList.add("hidden");
-      }
-
-      const tl = document.getElementById("timeline");
-      if (tl.dataset.qtd === String(liberadas.length)) return;
-      tl.dataset.qtd = String(liberadas.length);
-
-      if (liberadas.length === 0) {
-        tl.innerHTML = `<div class="empty-state">A primeira surpresa abre às <strong>${mensagens[0]?.horario || "09:00"}</strong>. Fique de olho no relógio acima! ✨</div>`;
-        return;
-      }
-
-      tl.innerHTML = "";
-      [...liberadas].reverse().forEach(m => {
-        const card = document.createElement("div");
-        card.className = "msg-card";
-        const videoUrl = m.videoUrl || `./videos/msg-${String(m.numero).padStart(2, "0")}.mp4`;
-        const videoHtml = `<video class="msg-video" src="${videoUrl}" controls playsinline preload="metadata" onerror="this.style.display='none'"></video>`;
-        card.innerHTML = `
-          <div class="msg-header">
-            <span class="msg-badge">#${m.numero} • Ano ${m.ano}</span>
-            <span class="msg-hour">⏰ ${m.horario}</span>
+    function render() {
+      const el = document.getElementById("lista");
+      el.innerHTML = "";
+      mensagens.forEach((m, idx) => {
+        const div = document.createElement("div");
+        div.className = "item" + (m.tipo === "video" ? " video-slot" : "");
+        div.innerHTML = `
+          <div>
+            <span class="tag ${m.tipo === "video" ? "tag-video" : ""}">#${m.numero} • ${m.ano}</span>
+            <label>Horário</label>
+            <input type="time" value="${m.horario}" onchange="atualizar(${idx}, 'horario', this.value)" />
           </div>
-          <h3 class="msg-title">${m.titulo}</h3>
-          <p class="msg-text">${m.texto}</p>
-          ${videoHtml}
+          <div>
+            <label>Exibir como</label>
+            <select onchange="atualizar(${idx}, 'tipo', this.value); render();">
+              <option value="texto" ${m.tipo === "texto" ? "selected" : ""}>Só texto</option>
+              <option value="video" ${m.tipo === "video" ? "selected" : ""}>Texto + Vídeo</option>
+            </select>
+          </div>
+          <div>
+            <label>Título / Quem manda</label>
+            <input type="text" value="${m.titulo.replace(/"/g, '&quot;')}" onchange="atualizar(${idx}, 'titulo', this.value)" />
+          </div>
+          <div class="full">
+            <label>Mensagem de texto</label>
+            <textarea onchange="atualizar(${idx}, 'texto', this.value)">${m.texto}</textarea>
+          </div>
+          <div class="full">
+            <label>Caminho do vídeo (.mp4) — usado quando estiver em "Texto + Vídeo"</label>
+            <input type="text" placeholder="./videos/msg-${String(m.numero).padStart(2, '0')}.mp4" value="${m.videoUrl || ''}" onchange="atualizar(${idx}, 'videoUrl', this.value)" />
+          </div>
         `;
-        tl.appendChild(card);
+        el.appendChild(div);
       });
     }
 
-    function soltarConfetes() {
-      const canvas = document.getElementById("confetti-canvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const cores = ["#f43f5e", "#fde68a", "#f59e0b", "#fda4af", "#ffffff"];
-      const pecas = Array.from({ length: 75 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 120,
-        r: 4 + Math.random() * 5,
-        c: cores[Math.floor(Math.random() * cores.length)],
-        vy: 2 + Math.random() * 3.5,
-        vx: (Math.random() - 0.5) * 2
-      }));
-      let frames = 0;
-      function anim() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pecas.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          ctx.fillStyle = p.c;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        if (++frames < 140) requestAnimationFrame(anim);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      anim();
+    function atualizar(idx, campo, valor) {
+      mensagens[idx][campo] = valor;
+      salvarLocal();
     }
 
-    window.addEventListener("load", soltarConfetes);
+    function distribuirHorarios() {
+      mensagens.forEach((m, i) => { m.horario = gerarHora(i); });
+      salvarLocal();
+      render();
+    }
+
+    function resetarPadrao() {
+      if (confirm("Tem certeza que deseja restaurar todas as 45 mensagens com o Sobrinho e Afilhado Lucas (#33)?")) {
+        mensagens = JSON.parse(JSON.stringify(DADOS_PADRAO));
+        salvarLocal();
+        render();
+      }
+    }
+
+    function exportarDados() {
+      const json = JSON.stringify(mensagens);
+      const b64 = btoa(unescape(encodeURIComponent(json)));
+      const conteudo = `window.SURPRESA_DATA = "${b64}";\n`;
+      const blob = new Blob([conteudo], { type: "application/javascript" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dados.js";
+      a.click();
+    }
+
+    render();
   </script>
 </body>
 </html>
