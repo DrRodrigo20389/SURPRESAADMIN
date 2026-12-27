@@ -31,7 +31,7 @@
   <div class="top">
     <div>
       <h1>⚙️ Painel de Controle — 45 Anos da Renata</h1>
-      <p class="sub">Cronograma de <strong>09:00 até 21:00</strong> já preenchido com toda a família e os amigos <strong>Domício e Narjara (#38)</strong>. Ao final, clique em <strong>Baixar dados.js</strong>.</p>
+      <p class="sub">Cronograma de <strong>09:00 até 21:00</strong> já preenchido com toda a família, <strong>2005/2006 com vídeo</strong> e os amigos <strong>Domício e Narjara (#38)</strong>. Ao final, clique em <strong>Baixar dados.js</strong>.</p>
     </div>
     <div class="actions">
       <button class="btn-sec" onclick="distribuirHorarios()">⏱️ Redistribuir (09:00 até 21:00)</button>
@@ -77,8 +77,8 @@
       { numero: 22, ano: 2002, horario: "14:44", tipo: "video", titulo: "Prima Viviane", texto: "Um beijo e uma linda homenagem da prima Viviane! 🎥", videoUrl: "./videos/msg-22.mp4" },
       { numero: 23, ano: 2003, horario: "15:00", tipo: "video", titulo: "André (esposo da prima Viviane)", texto: "Um recado especial do André desejando muita saúde e felicidade! 🎥", videoUrl: "./videos/msg-23.mp4" },
       { numero: 24, ano: 2004, horario: "15:16", tipo: "texto", titulo: "Ano 2004", texto: "Cada capítulo vivido até aqui valeu a pena porque te trouxe onde está.", videoUrl: "./videos/msg-24.mp4" },
-      { numero: 25, ano: 2005, horario: "15:33", tipo: "texto", titulo: "Nos conhecemos", texto: "O ano em que nos conhecemos e a minha vida mudou para sempre! ❤️", videoUrl: "./videos/msg-25.mp4" },
-      { numero: 26, ano: 2006, horario: "15:49", tipo: "texto", titulo: "Nosso casamento", texto: "O ano do nosso casamento! Começamos aqui a construir a nossa linda família. 💍", videoUrl: "./videos/msg-26.mp4" },
+      { numero: 25, ano: 2005, horario: "15:33", tipo: "video", titulo: "Nos conhecemos", texto: "O ano em que nos conhecemos e a minha vida mudou para sempre! ❤️", videoUrl: "./videos/msg-25.mp4" },
+      { numero: 26, ano: 2006, horario: "15:49", tipo: "video", titulo: "Nosso casamento", texto: "O ano do nosso casamento! Começamos aqui a construir a nossa linda família. 💍", videoUrl: "./videos/msg-26.mp4" },
       { numero: 27, ano: 2007, horario: "16:05", tipo: "video", titulo: "Filha de 18 anos", texto: "O ano em que o maior presente chegou: uma homenagem especial dos seus 18 anos de maternidade! 🎥", videoUrl: "./videos/msg-27.mp4" },
       { numero: 28, ano: 2008, horario: "16:22", tipo: "texto", titulo: "Ano 2008", texto: "Ver você como mãe é uma das coisas mais bonitas que já testemunhei.", videoUrl: "./videos/msg-28.mp4" },
       { numero: 29, ano: 2009, horario: "16:38", tipo: "texto", titulo: "Ano 2009", texto: "Obrigado por ser o alicerce, o carinho e o porto seguro da nossa casa.", videoUrl: "./videos/msg-29.mp4" },
@@ -100,7 +100,7 @@
       { numero: 45, ano: 2026, horario: "21:00", tipo: "video", titulo: "Homenagem Final (Você)", texto: "Feliz 45 anos, meu amor! Obrigado por cada ano dessa história linda. Que venham muitos outros juntos! 🎥", videoUrl: "./videos/msg-45.mp4" }
     ];
 
-    const STORAGE_KEY = "renata_admin_45_final_familia";
+    const STORAGE_KEY = "renata_admin_45_v2";
     let mensagens = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || JSON.parse(JSON.stringify(DADOS_PADRAO));
 
     function salvarLocal() {
